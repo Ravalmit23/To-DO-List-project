@@ -16,11 +16,11 @@ class to_do_list:
             if choice==1:
                 self.add_task()
             elif choice==2:
-                pass
+                self.view_task()
             elif choice==3:
                 self.dlt_task()
             elif choice==4:
-                pass
+                self.search_task()
             else:
                 print("THANK YOU!")
                 break
@@ -31,14 +31,27 @@ class to_do_list:
         details=(task,task_date.strftime("%d-%m-%Y"))
         self.tasks.append(details)
         print(self.tasks)
+    
+    def view_task(self):
+        for i in self.tasks:
+            print("YOUR TASKS=",self.tasks)
 
     def dlt_task(self):
         task1=input("ENTER YOUR TASK NAME TO DELETE=")
         for i in self.tasks:
-            if i in self.tasks:
+            if i[0]==task1:
                 self.tasks.remove(i)
                 print("task deleted",i)
         print("your lefts task:",self.tasks)
+    
+    def search_task(self):
+        task2=input("ENTER YOUR TASK NAME TO SEARCH:")  
+        for i in self.tasks:
+            if i[0]==task2:
+                print("TASK NAME:",i[0])
+                print("TASK DATE",i[1])
+            else:
+                print("AWW! AS PER YOUR TASK THERE ARE NO ONE TASK AVAILABLE IN LIST")
         
 
         
