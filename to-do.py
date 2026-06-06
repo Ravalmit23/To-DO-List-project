@@ -16,9 +16,9 @@ class to_do_list:
             if choice==1:
                 self.add_task()
             elif choice==2:
-                self.dlt_task()
-            elif choice==3:
                 pass
+            elif choice==3:
+                self.dlt_task()
             elif choice==4:
                 pass
             else:
