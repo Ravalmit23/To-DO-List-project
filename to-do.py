@@ -10,7 +10,7 @@ class to_do_list:
             PRESS 2:VIEW TASK
             PRESS 3:DELETE TASK
             PRESS 4:SEARCH TASK
-            PRESS 5:EXI
+            PRESS 5:EXIT
                   ''')
             choice=int(input("ENTER YOUR CHOICE="))
             if choice==1:
