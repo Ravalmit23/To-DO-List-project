@@ -16,7 +16,7 @@ class to_do_list:
             if choice==1:
                 self.add_task()
             elif choice==2:
-                pass
+                self.dlt_task()
             elif choice==3:
                 pass
             elif choice==4:
@@ -31,6 +31,15 @@ class to_do_list:
         details=(task,task_date.strftime("%d-%m-%Y"))
         self.tasks.append(details)
         print(self.tasks)
+
+    def dlt_task(self):
+        task1=input("ENTER YOUR TASK NAME TO DELETE=")
+        for i in self.tasks:
+            if i in self.tasks:
+                self.tasks.remove(i)
+                print("task deleted",i)
+        print("your lefts task:",self.tasks)
+        
 
         
 t1=to_do_list()
