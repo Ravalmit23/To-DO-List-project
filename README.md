@@ -1,0 +1,1 @@
+<p>this is a to do list mini project like a real world app using python list,tuple,if-else condition and oops concept</p>
