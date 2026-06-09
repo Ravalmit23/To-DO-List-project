@@ -25,35 +25,44 @@ class to_do_list:
                 print("THANK YOU!")
                 break
     def add_task(self):
-        date=input("enter date (dd-mm-yyyy)=")
-        task_date=datetime.strptime(date,"%d-%m-%Y")
         task=input("ENTER YOUR TASK=")
-        details=(task,task_date.strftime("%d-%m-%Y"))
-        self.tasks.append(details)
-        print(self.tasks)
-    
+        date=input("ENTER DATE OF TASK (dd-mm-yyyy)=")
+        with open("demo.txt","a") as file:
+                file.write(f"{date}|{task}\n")
+                print("TASK ADD SUCCESSFULLY")
+
     def view_task(self):
-        for i in self.tasks:
-            print("YOUR TASKS=",self.tasks)
-
-    def dlt_task(self):
-        task1=input("ENTER YOUR TASK NAME TO DELETE=")
-        for i in self.tasks:
-            if i[0]==task1:
-                self.tasks.remove(i)
-                print("task deleted",i)
-        print("your lefts task:",self.tasks)
-    
-    def search_task(self):
-        task2=input("ENTER YOUR TASK NAME TO SEARCH:")  
-        for i in self.tasks:
-            if i[0]==task2:
-                print("TASK NAME:",i[0])
-                print("TASK DATE",i[1])
+        with open ("demo.txt","r") as file:
+            data=file.read()
+            if data!='':
+                print(data)
             else:
-                print("AWW! AS PER YOUR TASK THERE ARE NO ONE TASK AVAILABLE IN LIST")
-        
-
+                print("there are no data in file")
+    def dlt_task(self):
+        dlt_task=input("enter task name to delete:")
+        with open ("demo.txt","r") as file:
+            data=file.readlines()
+        with open("demo.txt","w") as file:
+            found=True
+            for line in data:
+                date,task_name=line.strip().split("|")
+                if task_name.lower()!=dlt_task.lower():
+                    file.write(line)
+                else:
+                    found=True
+            if found:
+                print("task deleted")
+            else:
+                print("task not found")
+    def search_task(self):
+        name=input("ENTER TASK NAME TO SEARCH IN FILE:")
+        with open ("demo.txt","r") as file:
+            data=file.read()
+            if name in data:
+                print("data found",data)
+            else:
+                print("data not found")
+         
         
 t1=to_do_list()
 t1.menu()
